@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Stacy's Birthday Around the World</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app" aria-label="Stacy's Birthday Around the World trip timeline">
+      <canvas id="globeCanvas" aria-label="3D globe route map"></canvas>
+
+      <section class="topbar" aria-label="Selected trip event">
+        <div class="event-summary">
+          <p class="eyebrow">
+            <span id="eventDate">July 2</span>
+            <span id="eventPlace">Tampa, United States</span>
+          </p>
+          <h1 id="eventTitle">Depart Tampa</h1>
+          <p class="event-copy" id="eventCopy">Loading the route...</p>
+        </div>
+        <dl class="stats" id="tripStats">
+          <div>
+            <dt>Days</dt>
+            <dd>45</dd>
+          </div>
+          <div>
+            <dt>Destination Countries</dt>
+            <dd>8</dd>
+          </div>
+          <div>
+            <dt>Route Miles</dt>
+            <dd id="routeMiles">--</dd>
+          </div>
+        </dl>
+      </section>
+
+      <nav class="controls timeline-controls" aria-label="Timeline controls">
+        <button class="icon-button" id="prevEvent" type="button" aria-label="Previous event" title="Previous event">
+          <i data-lucide="chevron-left"></i>
+        </button>
+        <span class="event-counter" id="eventCounter">1 / 40</span>
+        <button class="icon-button" id="nextEvent" type="button" aria-label="Next event" title="Next event">
+          <i data-lucide="chevron-right"></i>
+        </button>
+      </nav>
+
+      <section class="timeline-shell" aria-label="Trip timeline">
+        <div class="timeline-list" id="timelineList"></div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
